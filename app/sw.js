@@ -1,5 +1,5 @@
 // Caches the whole app (models, alert list, voices) on first visit, then answers everything from the phone.
-const V = 'bs-v3', A = ['./', 'index.html', 'app.css', 'manifest.webmanifest', 'js/app.js', 'js/text.js', 'js/ocr.js', 'js/match.js', 'js/ledger.js', 'vendor/ort.wasm.min.js', 'vendor/jsQR.js', 'vendor/ort-wasm-simd-threaded.mjs', 'vendor/ort-wasm-simd-threaded.wasm', 'models/det.onnx', 'models/rec.onnx', 'models/keys.txt', 'ledger/manifest.json', 'icons/icon-192.png',
+const V = 'bs-v4', A = ['./', 'index.html', 'app.css', 'manifest.webmanifest', 'js/app.js', 'js/text.js', 'js/ocr.js', 'js/match.js', 'js/ledger.js', 'vendor/ort.wasm.min.js', 'vendor/jsQR.js', 'vendor/ort-wasm-simd-threaded.mjs', 'vendor/ort-wasm-simd-threaded.wasm', 'models/det.onnx', 'models/rec.onnx', 'models/keys.txt', 'ledger/manifest.json', 'icons/icon-192.png',
   ...['en', 'hi', 'mr'].flatMap(l => ['MATCH', 'NEAR', 'NOT_LISTED', 'UNREAD'].map(v => `audio/${l}_${v}.mp3`)), ...[1, 2, 3, 4, 5].map(i => `samples/pack${i}.jpg`)];
 self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(A)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== V).map(x => caches.delete(x)))).then(() => self.clients.claim())));

@@ -21,3 +21,4 @@ nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid 
 label.btn{display:flex;margin-top:0}input{font:inherit;width:100%;padding:12px;border:1.5px solid var(--line);border-radius:10px;min-height:48px;background:#fff;color:inherit;margin-top:4px}#q{margin-top:12px}dialog label{display:block;margin-top:10px}dialog{border:0;border-radius:16px;padding:20px;width:min(92vw,420px);margin:auto;color:inherit}dialog::backdrop{background:#091c25a8}
 .item{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:8px;font-size:15px}.item b{display:block}
 @media(prefers-reduced-motion:reduce){#busy span{animation-duration:3s}}
+#upd{margin-top:12px}

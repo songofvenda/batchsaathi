@@ -6,6 +6,7 @@ export async function initOCR(base = '') {
   if (rec) return;
   ort.env.wasm.wasmPaths = new URL(base + 'vendor/', location.href).href;
   ort.env.wasm.numThreads = self.crossOriginIsolated ? Math.min(self.THREADS || 4, navigator.hardwareConcurrency || 2) : 1;
+  ort.env.wasm.proxy = !self.NOPROXY;          // run the models in a worker, so the page never freezes
   const buf = async f => new Uint8Array(await (await fetch(base + 'models/' + f)).arrayBuffer());
   const o = { executionProviders: ['wasm'], graphOptimizationLevel: 'all' };
   const [d, r, k] = await Promise.all([buf('det.onnx'), buf('rec.onnx'), fetch(base + 'models/keys.txt').then(r => r.text())]);

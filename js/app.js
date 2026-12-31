@@ -14,7 +14,7 @@ export async function check(img) {
   const c = toCanvas(img), sh = $('#shot'), t0 = performance.now(); sh.width = c.width; sh.height = c.height; sh.getContext('2d').drawImage(c, 0, 0); sh.hidden = false; $('#cam').hidden = true; $('#busy b').textContent = L.reading; $('#busy').hidden = false; $('#snap').disabled = true;
   await new Promise(r => setTimeout(r, 30));
   try {
-    let res, f; const g = c.getContext('2d').getImageData(0, 0, c.width, c.height), qr = self.jsQR?.(g.data, c.width, c.height, { inversionAttempts: 'dontInvert' }), code = qr && parseCode(qr.data);
+    let res, f; const s = toCanvas(c, 720), g = s.getContext('2d').getImageData(0, 0, s.width, s.height), qr = self.jsQR?.(g.data, s.width, s.height, { inversionAttempts: 'dontInvert' }), code = qr && parseCode(qr.data);
     f = fields(await readText(c)); if (code) { f.cands.unshift({ s: norm(code.batch), lab: true, conf: 1 }); f.exp = code.exp || f.exp; f.mfg = code.mfg || f.mfg; }
     res = verify(f, idx);
     if (res.verdict === 'UNREAD') for (const q of [1, 3]) { const f2 = fields(await readText(rotate(c, q))), r2 = verify(f2, idx); if (r2.verdict !== 'UNREAD') { res = r2; f = f2; break; } }

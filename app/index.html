@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>BatchSaathi: offline medicine batch check</title><meta name="description" content="Scan a medicine pack and check its batch against CDSCO alerts, offline, in Marathi, Hindi or English.">
+<meta name="theme-color" content="#0f2f3d"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png"><link rel="stylesheet" href="app.css"></head>
+<body>
+<header><b>Batch<i>Saathi</i></b><span id="net"></span><select id="lang" aria-label="Language"><option value="mr">मराठी</option><option value="hi">हिंदी</option><option value="en">English</option></select></header>
+<main>
+ <section id="scan">
+  <div id="view"><video id="cam" playsinline muted></video><canvas id="shot" hidden></canvas><div id="frame"></div><p id="hint"></p><div id="busy" hidden><span></span><b></b></div></div>
+  <div class="row"><button id="snap" class="big"></button></div>
+  <div class="row two"><label class="btn"><span data-t="photo"></span><input id="file" type="file" accept="image/*" hidden></label><button id="type" class="btn" data-t="type"></button></div>
+  <h2 data-t="samples"></h2><div id="samples"></div><p class="note" data-t="samplesNote"></p>
+ </section>
+ <section id="result" hidden aria-live="assertive"></section>
+ <section id="log" hidden><h1 data-t="logT"></h1><div id="logList"></div><button id="csv" class="btn" data-t="csv"></button></section>
+ <section id="ledger" hidden><h1 data-t="ledT"></h1><p id="ledInfo"></p><button id="upd" class="btn" data-t="upd"></button><input id="q" type="search"><div id="hits"></div><h2 data-t="repeat"></h2><p class="note" data-t="repeatNote"></p><div id="makers"></div></section>
+</main>
+<nav><button data-go="scan" data-t="nScan"></button><button data-go="log" data-t="nLog"></button><button data-go="ledger" data-t="nLed"></button></nav>
+<dialog id="dlg"><form method="dialog"><h2 data-t="type"></h2><label><span data-t="batch"></span><input id="mB" autocomplete="off" autocapitalize="characters" required></label><label><span data-t="expiry"></span><input id="mE" type="month"></label><label><span data-t="product"></span><input id="mP" autocomplete="off"></label><div class="row two"><button value="x" class="btn" formnovalidate data-t="cancel"></button><button value="ok" class="btn dark" data-t="check"></button></div></form></dialog>
+<script src="vendor/ort.wasm.min.js"></script><script src="vendor/jsQR.js"></script><script type="module" src="js/app.js"></script>
+</body></html>

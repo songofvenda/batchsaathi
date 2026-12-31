@@ -1,0 +1,16 @@
+{
+ "split": "dev",
+ "listed": 44,
+ "non_listed": 46,
+ "tau": 4.5,
+ "flagged_listed": "44/44 (100.0%)",
+ "match": "42/44 (95.5%)",
+ "near": "2/44 (4.5%)",
+ "missed_as_NOT_LISTED": "0/44 (0.0%)",
+ "asked_to_rescan": "0/44 (0.0%)",
+ "false_alerts": "0/46 (0.0%)",
+ "false_MATCH": "0/46 (0.0%)",
+ "recall_at_1pct_closed_set": "44/44 (100.0%)",
+ "threshold_at_1pct": -2.2,
+ "recall_at_1pct_batch_lookup_baseline": "43/44 (97.7%)"
+}

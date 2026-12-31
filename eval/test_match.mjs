@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict'; import test from 'node:test'; import { dist, dates, fields, index, verify, parseCode, norm } from '../app/js/match.js';
+const row = { id: 'a', product: 'Telmisartan Tablets IP 40 mg', maker: 'M/s. Zenith Example Labs', batch: '0431AB', exp: '2027-03', mfg: '2025-04', kind: 'nsq' }, idx = index([row]);
+const pack = (b, e = '03/2027', p = 'Telmisartan Tablets IP') => fields([p, 'Mfd by: Zenith Example Labs', 'B.No. ' + b, 'MFG. 04/2025', 'EXP. ' + e].map((text, i) => ({ text, conf: .9, x: 0, y: i * 40, w: 300, h: 30 })));
+test('exact batch with agreeing fields is MATCH', () => assert.equal(verify(pack('0431AB'), idx).verdict, 'MATCH'));
+test('leading zero dropped by the portal still matches', () => assert.equal(verify(pack('431AB'), idx).verdict, 'MATCH'));
+test('one misread character is NEAR, never NOT LISTED', () => assert.equal(verify(pack('O43IA8'), idx).verdict, 'NEAR'));
+test('exact batch but different expiry is not a MATCH', () => assert.notEqual(verify(pack('0431AB', '09/2029'), idx).verdict, 'MATCH'));
+test('unrelated batch is NOT LISTED', () => assert.equal(verify(pack('XK9927', '01/2028', 'Cetirizine'), idx).verdict, 'NOT_LISTED'));
+test('no batch read asks for a rescan', () => assert.equal(verify(fields([{ text: 'Store below 30C', conf: .9, x: 0, y: 0, w: 9, h: 9 }]), idx).verdict, 'UNREAD'));
+test('date styles', () => { for (const s of ['08/2026', 'AUG.2026', 'AUG-26', 'AUG 2026', '08/26', '15-08-2026']) assert.equal(dates(s)[0].d, '2026-08', s); });
+test('GS1 and bracketed codes', () => { assert.deepEqual(parseCode('01089012345678941727033110AB12'), { gtin: '08901234567894', exp: '2027-03', batch: 'AB12' }); assert.equal(parseCode('(01)08901234567894(17)270331(10)AB12').batch, 'AB12'); });
+test('confusable characters cost less', () => assert.ok(dist('0', 'O') < dist('0', 'X')));

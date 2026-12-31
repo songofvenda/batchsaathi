@@ -2,7 +2,7 @@
 import fs from 'node:fs'; import { fields, index, verify, lookup, TAU } from '../app/js/match.js';
 const J = p => JSON.parse(fs.readFileSync(new URL(p, import.meta.url), 'utf8')), man = J('../app/ledger/manifest.json');
 const rows = [man.base, ...man.deltas].flatMap(f => J('../app/ledger/' + f.file)), idx = index(rows), split = process.argv[2], S = J('packs.json')[split], O = J(`ocr_${split}.json`);
-const R = S.map((s, i) => { if (!O[i]) return null; const f = fields(O[i].lines), v = verify(f, idx, TAU), a = verify(f, idx, -99), l = lookup(f, idx);
+const R = S.map((s, i) => { if (!O[i]) return null; const f = fields(O[i].lines), v = verify(f, idx, TAU), a = v.best ? v : verify(f, idx, -99), l = lookup(f, idx);
   const mine = a.best && (a.best.row.id === s.id || a.best.exact); return { ...s, v: v.verdict, score: a.best ? a.best.score + (a.best.exact ? 50 : 0) : -99, right: s.id ? a.best?.row.id === s.id : null, l: l.score, lright: l.row?.id === s.id, f, best: v.best }; }).filter(Boolean);
 const by = t => R.filter(r => r.truth === t), pc = (a, b) => `${a}/${b} (${(100 * a / Math.max(b, 1)).toFixed(1)}%)`, cnt = (A, ...v) => A.filter(r => v.includes(r.v)).length;
 const Y = by('listed'), N = by('not'), Z = by('sister'), at1 = (k, rk) => { const n = N.map(r => r[k]).sort((a, b) => b - a), t = n[Math.floor(N.length * .01)]; return { t, rec: Y.filter(r => r[k] > t && r[rk]).length }; };

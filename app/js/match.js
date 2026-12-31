@@ -8,19 +8,22 @@ const GENERIC = new Set(('TABLETS TABLET INJECTION CAPSULES CAPSULE SYRUP ORAL S
   'UNDER INVESTIGATION GASTRO RESISTANT SODIUM HYDROCHLORIDE STERILE DRUGS HEALTH CARE BIOTECH NAME BRAND').split(' '));
 
 // ---- edit distance that knows which characters printers and OCR confuse ----
-const CONF = {}; for (const g of ['0ODQ', '1IL7T', '5S', '8B', '2Z', '6G', 'UV', 'MN', 'CG', '3B', '4A']) for (const a of g) for (const b of g) if (a !== b) CONF[a + b] = 1;
+const CONF = new Uint8Array(128 * 128); for (const g of ['0ODQ', '1IL7T', '5S', '8B', '2Z', '6G', 'UV', 'MN', 'CG', '3B', '4A']) for (const a of g) for (const b of g) if (a !== b) CONF[a.charCodeAt(0) * 128 + b.charCodeAt(0)] = 1;
+let P = new Float64Array(256), Q = new Float64Array(256);
 export function dist(a, b, max = 3) {
-  if (Math.abs(a.length - b.length) > max) return 99;
-  let p = Array.from({ length: b.length + 1 }, (_, i) => i), q;
-  for (let i = 1; i <= a.length; i++) {
-    q = [i]; let lo = i;
-    for (let j = 1; j <= b.length; j++) {
-      const s = a[i - 1] === b[j - 1] ? 0 : CONF[a[i - 1] + b[j - 1]] ? .4 : 1;
-      q[j] = Math.min(p[j - 1] + s, p[j] + 1, q[j - 1] + 1); if (q[j] < lo) lo = q[j];
+  const n = a.length, m = b.length; if (Math.abs(n - m) > max) return 99;
+  if (m > 254) return a === b ? 0 : 99;
+  for (let j = 0; j <= m; j++) P[j] = j;
+  for (let i = 1; i <= n; i++) {
+    const x = a.charCodeAt(i - 1); let lo = Q[0] = i;
+    for (let j = 1; j <= m; j++) {
+      const y = b.charCodeAt(j - 1), s = x === y ? 0 : x < 128 && y < 128 && CONF[x * 128 + y] ? .4 : 1;
+      let v = P[j - 1] + s; if (P[j] + 1 < v) v = P[j] + 1; if (Q[j - 1] + 1 < v) v = Q[j - 1] + 1;
+      Q[j] = v; if (v < lo) lo = v;
     }
-    if (lo > max) return 99; p = q;
+    if (lo > max) return 99; const t = P; P = Q; Q = t;
   }
-  return p[b.length];
+  return P[m];
 }
 
 // ---- fields ----
